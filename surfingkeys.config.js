@@ -959,6 +959,58 @@ api.unmapAllExcept(
   /notes.toodledo.com|outlines.toodledo.com/,
 );
 
+// GitHub
+// GitHub 側のキーボードショートカットを使うため Surfingkeys のキーを解除する
+// 参照: https://docs.github.com/en/get-started/accessibility/keyboard-shortcuts
+// api.unmap は呼んだ時点のマッピングを消すだけなので、他の api.map より後ろに置くこと
+// prefix キー (g, y, o) を解除すると、そのキーで始まる Surfingkeys のマッピング (gg, yy, o1 等) も GitHub 上では無効になる
+const githubUrl = /^https:\/\/github\.com\//;
+// サイト共通
+api.unmap("s", githubUrl); // focus search bar
+api.unmap("/", githubUrl); // focus search bar
+api.unmap("?", githubUrl); // show keyboard shortcuts dialog
+api.unmap("g", githubUrl); // gn, gc, gi, gp, ga, gw, gg, gs, gf
+api.unmap("<Ctrl-k>", githubUrl); // command palette
+// リポジトリ・コード閲覧
+api.unmap(".", githubUrl); // open in github.dev
+api.unmap(">", githubUrl); // open in github.dev (new tab)
+api.unmap("e", githubUrl); // edit file / mark notification as done / archive project item
+api.unmap("t", githubUrl); // file finder / changed files list in PR
+api.unmap("l", githubUrl); // jump to line / edit labels
+api.unmap("w", githubUrl); // switch branch or tag
+api.unmap("y", githubUrl); // expand URL to permalink
+api.unmap("i", githubUrl); // show or hide comments on diffs
+api.unmap("a", githubUrl); // show or hide annotations on diffs / edit assignee
+api.unmap("b", githubUrl); // open blame view
+api.unmap("J", githubUrl); // highlight current line in code view
+// Issue / Pull request
+api.unmap("r", githubUrl); // quote selected text in reply
+api.unmap("c", githubUrl); // create issue / commits list in PR
+api.unmap("u", githubUrl); // filter by author
+api.unmap("m", githubUrl); // edit milestone
+api.unmap("o", githubUrl); // open issue
+api.unmap("q", githubUrl); // request reviewer
+api.unmap("x", githubUrl); // link issue or pull request
+// Notifications
+const githubNotificationsUrl = /^https:\/\/github\.com\/notifications/;
+api.unmap("U", githubNotificationsUrl); // mark as unread
+api.unmap("I", githubNotificationsUrl); // mark as read
+api.unmap("M", githubNotificationsUrl); // unsubscribe
+// GitHub Actions (f はリンクヒントなので Actions のページだけ解除する)
+const githubActionsUrl = /^https:\/\/github\.com\/[^/]+\/[^/]+\/actions/;
+api.unmap("f", githubActionsUrl); // toggle full-screen logs
+api.unmap("F", githubActionsUrl); // toggle full-screen logs
+api.unmap("T", githubActionsUrl); // toggle timestamps in logs
+// Network graph (j/k のスクロールを残すため network ページだけ解除する)
+const githubNetworkUrl = /^https:\/\/github\.com\/[^/]+\/[^/]+\/network/;
+api.unmap("h", githubNetworkUrl); // scroll left
+api.unmap("j", githubNetworkUrl); // scroll down
+api.unmap("k", githubNetworkUrl); // scroll up
+api.unmap("H", githubNetworkUrl); // scroll all the way left
+api.unmap("J", githubNetworkUrl); // scroll all the way down
+api.unmap("K", githubNetworkUrl); // scroll all the way up
+api.unmap("L", githubNetworkUrl); // scroll all the way right
+
 // ------------------------------------------------------------
 // style
 // theme
